@@ -1,0 +1,193 @@
+
+:root {
+  --bg-dark: #0b1120;
+  --bg-card: #1e293b;
+  --text-light: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --danger: #ef4444;
+  --danger-hover: #f87171;
+  --success: #22c55e;
+  --pending: #facc15;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0f172a, #0b1120 60%);
+  color: var(--text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* ==== Card ==== */
+.todo-container {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+  width: 100%;
+  max-width: 720px;
+  transition: 0.3s ease;
+}
+
+.todo-container:hover {
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* ==== Input Group ==== */
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="date"] {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  transition: 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+  outline: none;
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+#add-btn {
+  width: 45px;
+  background: var(--accent);
+  font-size: 1.4rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#add-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* ==== Actions ==== */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+button {
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: white;
+}
+
+#filter-btn {
+  background: #334155;
+}
+
+#filter-btn:hover {
+  background: #475569;
+}
+
+.danger {
+  background: var(--danger);
+}
+
+.danger:hover {
+  background: var(--danger-hover);
+}
+
+/* ==== Table ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+thead {
+  background-color: #111827;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+}
+
+tbody tr {
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: 0.3s;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+td button {
+  margin-right: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+td button:hover {
+  transform: scale(1.05);
+}
+
+td:nth-child(3) {
+  font-weight: bold;
+}
+
+td .success {
+  color: var(--success);
+}
+
+td .pending {
+  color: var(--pending);
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px 0;
+  font-style: italic;
+  background-color: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius);
+}
